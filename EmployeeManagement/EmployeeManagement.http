@@ -1,0 +1,40 @@
+
+@EmployeeManagement_HostAddress = https://localhost:7001
+
+### 1. GET all employees
+GET {{EmployeeManagement_HostAddress}}/api/employees
+Accept: application/json
+
+###
+
+### 2. POST - Add employee
+POST {{EmployeeManagement_HostAddress}}/api/employees
+Content-Type: application/json
+
+{
+  "name": "Arun Kumar",
+  "email": "arun@example.com",
+  "department": "IT",
+  "skills": [
+    "C#",
+    "ASP.NET Core",
+    "SQL Server"
+  ]
+}
+
+###
+
+### 3. PUT - Update employee
+PUT {{EmployeeManagement_HostAddress}}/api/employees/1
+Content-Type: application/json
+
+{
+  "name": "Arun Kumar",
+  "email": "arun@example.com",
+  "department": "Development",
+  "skills": [
+    "C#",
+    "ASP.NET Core",
+    "Azure"
+  ]
+}

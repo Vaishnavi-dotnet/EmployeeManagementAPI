@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="../EmployeeManagement.Bussiness/EmployeeManagement.Business.csproj" Id="426b89dd-8b39-4e0f-be49-e03630b3373e" />
+  <Project Path="../EmployeeManagement.DataAccess/EmployeeManagement.DataAccess.csproj" Id="8adc90a9-9236-4974-a1b1-c3151d5be086" />
+  <Project Path="../EmployeeManagement.Domain/EmployeeManagement.Domain.csproj" Id="d39d1f0c-0c1c-4a5f-b708-f036d21701aa" />
+  <Project Path="EmployeeManagement.API.csproj" />
+</Solution>
