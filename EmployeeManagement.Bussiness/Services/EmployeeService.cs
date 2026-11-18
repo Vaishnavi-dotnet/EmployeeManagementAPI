@@ -116,15 +116,21 @@ public class EmployeeService : IEmployeeService
         var employee = await _repository.GetByIdAsync(id);
 
         if (employee == null)
-        {
             return false;
+
+        if (dto.Email != null)
+        {
+            var emailExists = await _repository.EmailExistsAsync(
+                dto.Email, id);
+
+            if (emailExists)
+                throw new ArgumentException("Email already exists.");
+
+            employee.Email = dto.Email;
         }
 
         if (dto.Name != null)
             employee.Name = dto.Name;
-
-        if (dto.Email != null)
-            employee.Email = dto.Email;
 
         if (dto.Department != null)
             employee.Department = dto.Department;

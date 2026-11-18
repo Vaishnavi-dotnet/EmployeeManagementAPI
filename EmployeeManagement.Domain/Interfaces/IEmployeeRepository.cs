@@ -15,4 +15,6 @@ public interface IEmployeeRepository
 
     Task<bool> DeleteAsync(int id);
 
+    Task<bool> EmailExistsAsync(string email,int excludeId);  
+
 }

@@ -57,5 +57,12 @@ public class EmployeeRepository : IEmployeeRepository
 
         return true;
     }
+    public async Task<bool> EmailExistsAsync(
+    string email, int excludeId)
+    {
+        return await _context.Employees
+            .AnyAsync(e => e.Email == email &&
+                           e.EmployeeId != excludeId);
+    }
 
 }

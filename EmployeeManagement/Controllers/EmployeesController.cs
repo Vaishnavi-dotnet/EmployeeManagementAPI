@@ -94,22 +94,37 @@ public class EmployeesController : ControllerBase
     }
 
 
-    [HttpPatch("{id}")]
+    // PATCH: api/employees/{id}
+    [HttpPatch("{id:int}")]
     public async Task<IActionResult> Patch(
         int id,
         [FromBody] EmployeePatchDto dto)
     {
-        var updated = await _employeeService.PatchAsync(id, dto);
-
-        if (!updated)
+        try
         {
-            return NotFound(new
+            var updated = await _employeeService.PatchAsync(id, dto);
+
+            if (!updated)
             {
-                message = $"Employee with ID {id} not found."
+                return NotFound(new
+                {
+                    message = $"Employee with ID {id} not found."
+                });
+            }
+
+            return NoContent();
+        }
+        catch (ArgumentException ex)
+        {
+            return BadRequest(new { message = ex.Message });
+        }
+        catch (DbUpdateException)
+        {
+            return Conflict(new
+            {
+                message = "An employee with this email may already exist."
             });
         }
-
-        return NoContent();
     }
 
     [HttpDelete("{id}")]
