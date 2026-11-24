@@ -19,11 +19,12 @@ builder.Services.AddDataAccess(builder.Configuration);
 var app = builder.Build();
 
 // Configure HTTP pipeline
-if (app.Environment.IsDevelopment())
-{
-    app.UseSwagger();
+//to use swagger only in development environment, uncomment the following lines
+//if (app.Environment.IsDevelopment())
+//{
+app.UseSwagger();
     app.UseSwaggerUI();
-}
+//}
 
 app.UseHttpsRedirection();
 

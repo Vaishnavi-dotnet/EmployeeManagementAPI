@@ -21,7 +21,14 @@ public static class DependencyInjection
                 "DefaultConnection was not found.");
 
         services.AddDbContext<EmployeeDbContext>(options =>
-            options.UseSqlServer(connectionString));
+            options.UseSqlServer(
+                connectionString,
+                sqlOptions => sqlOptions
+                    .EnableRetryOnFailure(
+                        maxRetryCount: 3,
+                        maxRetryDelay: TimeSpan.FromSeconds(10),
+                        errorNumbersToAdd: null)
+                    .CommandTimeout(60)));
 
         // Register repository
         services.AddScoped<IEmployeeRepository, EmployeeRepository>();
